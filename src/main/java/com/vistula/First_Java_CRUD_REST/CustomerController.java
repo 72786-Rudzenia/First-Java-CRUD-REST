@@ -23,6 +23,13 @@ public class CustomerController {
         }
         return ResponseEntity.ok(customerRepository.findAll());
     }
+    @GetMapping("/statistics")
+    public ResponseEntity<Map<String, Object>> getStatistics() {
+        Map<String, Object> stats = new LinkedHashMap<>();
+        stats.put("totalExercises", repository.count());
+        stats.put("contributorStudentId", "72786");
+        return ResponseEntity.ok(stats);
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<Customer> getById(@PathVariable Long id) {
